@@ -15,8 +15,8 @@ it, a pillar to the next) with the blocks its script asks for (place.fill), and 
 every machine (config.yml run:). The quiet ones are seen from further away than their scripts say
 (QUIET). --plain: plain walls by day, and the scripts as they are. Ctrl+C stops it all. Nothing is kept but the downloads: the next start is the same again.
 
---test runs the test machines (tests/) instead, with no server: each started by the plugin's jar
-alone (java -jar, docs/machines.md), in Docker and directly (or the one --mode), until its "TEST
+--test runs the test machines (tests/) instead, with no server: each started by apoma-run
+alone (docs/machines.md), in Docker and directly (or the one --mode), until its "TEST
 DONE" (or APOMA_TEST_TIMEOUT seconds once it runs; default 90). A test passes with no "TEST FAIL"
 and every "TEST NEED <regex>" found in its log; skipped when it can't run here or skipped
 everything. The exit code: 1 if any failed.
@@ -43,6 +43,7 @@ import hashlib
 import json
 import math
 import os
+import platform
 import re
 import shutil
 import signal
@@ -306,6 +307,19 @@ def compositors(given):
         head = f.read(20)
     arch = {0x3e: "x86_64", 0xb7: "aarch64"}.get(head[18] if head[:4] == b"\x7fELF" else 0)
     return {arch: given} if arch else {}
+
+
+def apoma_run(compositor):
+    """What starts machines, beside the compositors, as the server picks it: Linux's program, else the jar."""
+    beside = compositor if os.path.isdir(compositor) else os.path.dirname(compositor)
+    arch = {"amd64": "x86_64", "arm64": "aarch64"}.get(platform.machine().lower(), platform.machine().lower())
+    program = os.path.join(beside, "apoma-run-" + arch)
+    if LINUX and os.path.isfile(program):
+        if not os.access(program, os.X_OK):
+            os.chmod(program, 0o755)
+        return [program]
+    jar = os.path.join(beside, "apoma-run.jar")
+    return ["java", "-jar", jar] if os.path.isfile(jar) else None
 
 
 def config(folder, machines, compositor, mode, off):
@@ -578,8 +592,11 @@ def run(o, server, ready, say, blocks, spawn, machines, logs):
 # ------------------------------------------------------------------ the test machines
 
 def tests(o, compositor):
-    """tests/, each run once by the plugin's jar alone; a line a test and mode, its verdict."""
-    if not shutil.which("java"):
+    """tests/, each run once by apoma-run alone; a line a test and mode, its verdict."""
+    run = apoma_run(compositor)
+    if not run:
+        return f"demo: no apoma-run for this computer beside {compositor}"
+    if run[0] == "java" and not shutil.which("java"):
         return "demo: java not found"
     folder = os.path.join(HERE, "tests")
     names = sorted(n for n in os.listdir(folder) if os.path.isfile(os.path.join(folder, n, "machine.luau")))
@@ -591,7 +608,6 @@ def tests(o, compositor):
     if not LINUX and "direct" in modes:
         modes.remove("direct")
         print("direct  (all)      SKIP  Linux only (the compositor is a Linux program)", flush=True)
-    jar = our_jar("paper")
     logs = tempfile.mkdtemp(prefix="apoma-tests.")
     limit = int(os.environ.get("APOMA_TEST_TIMEOUT", "90"))
     bad = False
@@ -602,8 +618,9 @@ def tests(o, compositor):
         for n in names:
             out = os.path.join(logs, f"{n}-{mode}")
             log_file = os.path.join(out, n + ".log")
-            p = subprocess.Popen(["java", "-jar", jar, "--" + mode, "--once", "--machines", folder, "--logs", out,
-                                  "--world", "127.0.0.1:9", "--compositor", compositor, n],
+            # --plugin: it stops when its stdin closes, on every system (Windows has no SIGTERM)
+            p = subprocess.Popen([*run, "--plugin", "--once", "--" + mode, "--machines", folder, "--logs", out,
+                                  "--world", "127.0.0.1:9", "--compositor", compositor, n], stdin=subprocess.PIPE,
                                  stdout=subprocess.DEVNULL, stderr=open(os.path.join(logs, f"{n}-{mode}.launcher.log"), "w", encoding="utf-8"))
             text = ""
             ran = 0
@@ -619,7 +636,7 @@ def tests(o, compositor):
                     time.sleep(1)
             finally:
                 if p.poll() is None:
-                    p.terminate()
+                    p.stdin.close()
                     try:
                         p.wait(timeout=30)
                     except subprocess.TimeoutExpired:

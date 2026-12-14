@@ -26,7 +26,7 @@ The script drives its app (keys, mouse, text, the clipboard, lines on the app's 
 what the app says back on stdout (`machine.on_line`), and its picture (`screen.on_frame`). It
 logs `TEST PASS`, `TEST FAIL` or `TEST SKIP` for each check, then `TEST DONE`. What only the
 compositor sees, it asks for with `TEST NEED <regex>`: a line the log must have (the sound
-streams). Each runs by the plugin's jar alone (`--once`, "By hand" in `docs/machines.md`),
+streams). Each runs by `apoma-run` alone (`--once`, "By hand" in `docs/machines.md`),
 and `demo.py --test` reads the log: a test passes with no `TEST FAIL` and every `TEST NEED`
 found; it gives up on one 90 s after it runs (`APOMA_TEST_TIMEOUT`).
 
