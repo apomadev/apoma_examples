@@ -1,0 +1,8 @@
+# The client (machine.luau reads this). It starts at the main menu, the server below in its
+# Multiplayer list (its resource packs taken without asking); join: yes joins it at once instead.
+# Offline mode only: the server must have online-mode=false (as demo.py --offline does), and the
+# name is any 3 to 16 letters, digits or _. localhost is this computer (in Docker Desktop, the
+# computer that runs it).
+server: localhost:25565
+name: Robot
+join: no

@@ -1,0 +1,5 @@
+/test-server/
+__pycache__/
+# your own games
+/sega/roms/*
+!/sega/roms/README.md
