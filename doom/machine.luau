@@ -10,7 +10,8 @@ docker-memory: 256m
 -- What it shows: an app carried in the machine's own folder, one static program with nothing to
 -- install, so it runs in an empty image and on hosts with neither Docker nor apt; Minecraft keys
 -- turned into the game's keys (std.controls), the player's view held on the screen while they play
--- (seats.look), the game started over for the next player (std.reset_when_empty), and a help text beside it.
+-- (seats.look), or the game over their whole window (fullscreen, with the server's pack), the game
+-- started over for the next player (std.reset_when_empty), and a help text beside it.
 
 -- The game for this processor, and its data (README.md: where they are from)
 local DOOM = system.folder() .. "/doom-" .. system.arch()
@@ -27,7 +28,8 @@ machine.screen(5, 4)                  -- 640 x 512 pixels: the game's window fil
 machine.poster("poster.png")
 machine.fps(30)
 
-place.screen({x = 5.5, y = 1, z = 1})
+-- fullscreen: over the player's whole window while seated, if they took the server's pack
+screens.add("main", {at = {x = 5.5, y = 1, z = 1}, maps = {5, 4}, fullscreen = true})
 place.view({x = 3, y = -1, z = -1}, {x = 13, y = 8, z = 9})   -- who sees and hears it: those just in front
 holograms.add("title", {x = 8, y = 5.55, z = 1.2}, "FREEDOOM", 0xff5533, {fixed = true})
 place.seat({x = 8, y = 0, z = 5, cow = "warm"})
@@ -74,7 +76,7 @@ end)
 
 -- While seated the player's view stays on the screen, wherever their mouse goes
 seats.on_join(function(seat)
-  seats.look(seat, true)
+  seats.look(seat, true, {screen = "main"})
   holograms.text("title", "FREEDOOM: " .. seat.name, 0xff5533)
   seats.say(seat, "F to start, Q for the menu. Hold Shift to get up.")
 end)

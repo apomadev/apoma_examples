@@ -94,7 +94,7 @@ machines in `examples/`, not there. To try settings on Paper without losing them
 yourself in its folder: `java -jar server.jar nogui`. `APOMA_DEMO_DIR` puts it all in another folder. Delete
 `test-server/` whenever you like, with the demo stopped: the next start makes it again.
 
-The optional sound pack (the machines' better sound) is offered to everyone who joins, from Apoma's
+The optional pack (the machines' better sound, and `doom` and `minecraft` over your whole window while you play) is offered to everyone who joins, from Apoma's
 address, as on every server ("Better sound" in `docs/install.md`); players may decline it.
 
 ## On your own server

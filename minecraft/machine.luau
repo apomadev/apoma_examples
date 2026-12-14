@@ -181,7 +181,8 @@ machine.screen(3, 2)
 machine.fps(30)
 
 local wall = {x = 6, y = 1, z = 1, w = 3, h = 2}
-place.screen({x = 6, y = 1, z = 1})
+-- fullscreen: over the player's whole window while seated, if they took the server's pack
+screens.add("main", {at = {x = wall.x, y = wall.y, z = wall.z}, maps = {wall.w, wall.h}, fullscreen = true})
 place.seat({x = 7.5, y = 0, z = 2.7, cow = "temperate"})
 place.frame("polished_blackstone")
 machine.poster("poster.png")
@@ -315,7 +316,7 @@ end)
 
 -- the game at its default sensitivity turns 0.15 degrees a pixel
 seats.on_join(function(seat)
-  seats.look(seat, true)
+  seats.look(seat, true, {screen = "main"})
   machine.log("seated: " .. seat.name .. " plays " .. NAME)
   timer.after(1, function()
     seats.say(seat, "You play " .. NAME .. ". F: chat. L: third person. Hold Shift 3 s to get up")

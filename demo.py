@@ -341,7 +341,7 @@ def config(folder, machines, compositor, mode, off):
         f.write("listen: 127.0.0.1:7700\ninsecure: false\nmachines: {}\n"
                 f"run:\n  compositor:\n{paths}  mode: {mode}\n"
                 f"  machines: [{', '.join(m['name'] for m in machines if m['name'] not in off)}]\n"
-                f"pack:\n  url: {json.dumps(PACK['url'])}\n"
+                f"pack:\n  url: {json.dumps(PACK['url'])}\n  fullscreen: {json.dumps(PACK.get('fullscreen', False))}\n"
                 f"  sha1: {json.dumps(PACK['sha1'])}\n")
 
 
