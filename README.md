@@ -123,32 +123,11 @@ builds its black box).
 
 ## Writing your own
 
-Copy an example's folder and change its `machine.luau`. The header at the top:
+Copy a demo's folder and change its `machine.luau`. How to write one is in Apoma's `docs/scripting.md`: every function
+with an example, and whole machines to start from.
 
-```lua
---[[ machine
-docker:
-  FROM debian:trixie-slim
-  RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends mpv
-docker-cpus: 1
-docker-memory: 512m
-]]
-```
-
-Then, in the script, what it needs where it runs, and its own files and a folder to write in by
-`system.folder()` and `system.temp()` (never `/app` or `/tmp` by name: directly, those are the
-computer's):
-
-```lua
-machine.check(function(mode)
-  if system.has("mpv") then return true end
-  return false, "needs mpv (Debian, Ubuntu: apt install mpv; Arch: pacman -S mpv)"
-end)
-```
-
-The examples run as root in Docker, with Chromium's sandbox off: they are a showcase, quick to
-try. For a machine that stays, run it as a user of its own. The whole API is in
-Apoma's `docs/scripting.md`, the helpers (`std.controls`, `std.get_up_on_left_click` ...) in its `std.luau`.
+The demos run as root in Docker, with Chromium's sandbox off: they are a showcase, quick to
+try. For a machine that stays, run it as a user of its own.
 
 ## Credits and licences
 
