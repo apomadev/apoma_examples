@@ -13,9 +13,8 @@ each processor (x86_64, aarch64) that runs on any Linux, so there is nothing to 
 without it. Only `browser` and `minecraft` need more: an image that Docker builds once (its
 header's `docker:`), or, for `browser`, Chromium on the computer.
 
-The programs are in `apps/`, and each example's `app.txt` names its own. `demo.py` puts them
-together; to take an example to your own server, copy the files of `apps/<that name>/` into the
-example's folder, beside `machine.luau`.
+The programs are in `apps/`, and each demo's `app.txt` names its own: five share one. `demo.py` puts them
+together; on your own server, [copy them too](#on-your-own-server).
 
 | Example | What you see | What its script shows |
 |---|---|---|
@@ -98,42 +97,28 @@ yourself in its folder: `java -jar server.jar nogui`. `APOMA_DEMO_DIR` puts it a
 The optional sound pack (the machines' better sound) is offered to everyone who joins, from Apoma's
 address, as on every server ("Better sound" in `docs/install.md`); players may decline it.
 
-## Running one
+## On your own server
 
-You need a server with the Apoma plugin and the compositor (`apoma-compositor-x86_64`,
-`apoma-compositor-aarch64`, or a folder with both). The server starts the machines itself: copy
-the example's folder, with its app's files beside its `machine.luau` (above), into `machines/` beside Apoma's `config.yml` and name it under `run:`
-("Starting machines" in `docs/install.md`). Or start it by hand, with the
-Spigot and Paper plugin's jar, on the computer the server runs on:
+With Apoma's plugin on your server, and the files of Apoma's `compositor/` beside its `config.yml`
+(`plugins/Apoma/` on Paper and Spigot, `config/apoma/` on Fabric and NeoForge):
 
-```sh
-export APOMA_COMPOSITOR=../compositor   # the folder with both
-java -jar apoma-spigot.jar hello tictactoe       # in Docker, if Docker answers; else directly
-java -jar apoma-spigot.jar --direct hello        # directly, without Docker
-```
+1. Copy the demo's folder, `tictactoe` for example, into `machines/` there.
+2. If it has an `app.txt`, copy its app too: the files of `apps/<the name in app.txt>/` go into the
+   demo's folder, beside `machine.luau`. For `movies`, whose `app.txt` says `mpv`, those of `apps/mpv/`.
+3. Name it in `config.yml`:
 
-It dials the plugin's own address on the same computer, `127.0.0.1:7700`, where no token is
-needed; `--world` names another ("By hand" in Apoma's `docs/machines.md`).
-Ctrl+C stops them.
+   ```yaml
+   run:
+     machines: [tictactoe]
+   ```
 
-`python3 demo.py --test` runs the [test machines](tests/README.md) instead: GTK 4, Qt 6, X11 and sound,
-each checking itself, in Docker and directly, with a PASS, FAIL or SKIP for each.
+4. `/apoma reload`, then `/apoma` in the game: pick it, look at a wall, right-click to place it.
 
-- **Docker**: the machine's image is built from its header's `docker:` the first time (a minute or
-  two) and kept; it is built again only when that Dockerfile changes. One of a single `FROM` line
-  (`tictactoe`) is that image, pulled, not built. The compositor for the image's processor is
-  mounted in: an ARM computer (a Mac with Apple silicon) runs x86_64 images too, emulated, given
-  a folder with both compositors.
-- **Directly**: the compositor for this computer runs the script as it is, as you. A machine that
-  can't run (its app isn't beside it, no Chromium for `browser`) stops before anything starts and
-  says what is missing (its `machine.check`).
+The server starts it and stops it, in Docker if the computer has it, else directly. If it can't run,
+`/apoma` says why. More in Apoma's `docs/install.md`, under "Starting machines"; for Minestom, under
+"Minestom".
 
-Then place it in the world: on Paper, Spigot, Purpur, Folia, Fabric and NeoForge with `/apoma`
-(a menu of the connected machines: look at a wall or the floor, right click to place, F to turn);
-on Minestom with `stage().place(...)` from your code (see "Minestom" in `docs/install.md`). A machine that isn't
-placed is connected and shown to nobody.
-
-These hosts build no blocks: placed by hand, the six screens of `glaciers` hang in the air (`demo.py`
+No blocks are built around it: placed this way, the six screens of `glaciers` hang in the air (`demo.py`
 builds its black box).
 
 ## Writing your own
