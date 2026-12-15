@@ -16,8 +16,8 @@ each processor (x86_64, aarch64) that runs on any Linux, so there is nothing to 
 without it. Only `browser` and `minecraft` need more: an image that Docker builds once (its
 header's `docker:`), or, for `browser`, Chromium on the computer.
 
-The programs are in `apps/`, and each demo's `app.txt` names its own: five share one. `demo.py` puts them
-together; on your own server, [copy them too](#on-your-own-server).
+Each demo's folder has everything it needs, its program too: drag the folder into your server's
+`machines/` and it runs ([on your own server](#on-your-own-server)).
 
 | Example | What you see | What its script shows |
 |---|---|---|
@@ -105,17 +105,15 @@ address, as on every server (["Better sound"](docs/install.md#better-sound) and 
 With Apoma's plugin on your server, and the files of Apoma's `compositor/` beside its `config.yml`
 (`plugins/Apoma/` on Paper and Spigot, `config/apoma/` on Fabric and NeoForge):
 
-1. Copy the demo's folder, `tictactoe` for example, into `machines/` there.
-2. If it has an `app.txt`, copy its app too: the files of `apps/<the name in app.txt>/` go into the
-   demo's folder, beside `machine.luau`. For `movies`, whose `app.txt` says `mpv`, those of `apps/mpv/`.
-3. Name it in `config.yml`:
+1. Copy the demo's folder, `tictactoe` for example, into `machines/` there. Its program comes with it.
+2. Name it in `config.yml`:
 
    ```yaml
    run:
      machines: [tictactoe]
    ```
 
-4. `/apoma reload`, then `/apoma` in the game: pick it, look at a wall, right-click to place it.
+3. `/apoma reload`, then `/apoma` in the game: pick it, look at a wall, right-click to place it.
 
 The server starts it and stops it, in Docker if the computer has it, else directly. If it can't run,
 `/apoma` says why. More in [Starting machines](docs/install.md#starting-machines); for Minestom, under
@@ -150,9 +148,9 @@ share them. Apoma itself is not. What they show belongs to others, all of it fre
 | `kolibri` | KolibriOS 0.7.7.0 | GPL-2.0 | [where from](kolibri/KOLIBRIOS.md) |
 | `browser`, `minecraft` | Chromium, Java, Mesa and the rest of their images | Their own free licences | Debian |
 
-The programs in `apps/`, each run by Apoma as a program of its own, unchanged but where it says so:
+The programs in the demos' folders, each run by Apoma as a program of its own, unchanged but where it says so:
 
-| `apps/` | For | What | Licence |
+| Program | In | What | Licence |
 |---|---|---|---|
 | `doom` | `doom` | Chocolate Doom: [its own page](doom/README.md) | GPL-2.0 |
 | `mpv` | `hello`, `movies`, `jukebox`, `glaciers`, `tv` | [mpv](https://github.com/mpv-player/mpv) 0.42.0 with [FFmpeg](https://ffmpeg.org) 8.1.4, [libass](https://github.com/libass/libass) 0.17.5, [libplacebo](https://code.videolan.org/videolan/libplacebo) 7.387.0, OpenSSL | GPL-3.0 (as built) |

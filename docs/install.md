@@ -171,8 +171,8 @@ bring their app). Until then its screen doesn't show. `/apoma` says "building it
 `logs/<name>.log` shows how far it is. Don't stop the server meanwhile: an install that isn't finished
 begins again. This happens once for each machine; later starts take seconds.
 
-**A demo's app.** A demo with an `app.txt` needs its app's files beside its `machine.luau`:
-[copy them too](https://github.com/apomadev/apoma_examples#on-your-own-server).
+**A demo's app.** Each demo's folder has its app's files beside its `machine.luau`: copy the whole
+folder ([on your own server](https://github.com/apomadev/apoma_examples#on-your-own-server)).
 
 **Modes.** `docker`: in a container made from the machine's header (`docker:`, built once and
 again only when it changes; a lone `FROM` line is pulled), with its `docker-cpus` and
