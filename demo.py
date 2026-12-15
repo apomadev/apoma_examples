@@ -56,6 +56,8 @@ import uuid
 import urllib.parse
 import urllib.request
 
+sys.dont_write_bytecode = True  # no __pycache__ left in the examples' folder
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 PUBLIC = os.path.dirname(HERE)
 JARS = os.path.join(PUBLIC, "jars")
