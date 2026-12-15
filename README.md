@@ -7,6 +7,9 @@ which is sold on BuiltByBit; what is here is free.
 inside Apoma's, beside `jars` and `compositor`. Then, in it, `python3 demo.py --eula` (on Windows
 `python demo.py --eula`) starts a Minecraft server with all of them: [more](#all-of-them-at-once).
 
+**Apoma's documentation** is here too, in [`docs/`](docs/README.md): how to write a machine, install Apoma and run
+its machines.
+
 Machines to run and look at, and to read: each is one `machine.luau`, short and commented, using
 free content only. All but two bring their app with them, or need none: one static program for
 each processor (x86_64, aarch64) that runs on any Linux, so there is nothing to install, in Docker or
@@ -85,7 +88,7 @@ test-server/
 ```
 
 With Fabric and NeoForge, `apoma.jar` is in `mods/` and Apoma's files are in `config/apoma/`.
-What each `.yml` file holds: "Where everything is" in Apoma's `docs/install.md`. Here
+What each `.yml` file holds: ["Where everything is"](docs/install.md#where-everything-is) in Apoma's docs. Here
 `config.yml` names the compositors in `../compositor` by their whole path; on your own server they
 can be beside it.
 
@@ -95,7 +98,7 @@ yourself in its folder: `java -jar server.jar nogui`. `APOMA_DEMO_DIR` puts it a
 `test-server/` whenever you like, with the demo stopped: the next start makes it again.
 
 The optional pack (the machines' better sound, and `doom` and `minecraft` over your whole window while you play) is offered to everyone who joins, from Apoma's
-address, as on every server ("Better sound" in `docs/install.md`); players may decline it.
+address, as on every server (["Better sound"](docs/install.md#better-sound) and ["Fullscreen"](docs/install.md#fullscreen) in the docs); players may decline it.
 
 ## On your own server
 
@@ -115,15 +118,15 @@ With Apoma's plugin on your server, and the files of Apoma's `compositor/` besid
 4. `/apoma reload`, then `/apoma` in the game: pick it, look at a wall, right-click to place it.
 
 The server starts it and stops it, in Docker if the computer has it, else directly. If it can't run,
-`/apoma` says why. More in Apoma's `docs/install.md`, under "Starting machines"; for Minestom, under
-"Minestom".
+`/apoma` says why. More in [Starting machines](docs/install.md#starting-machines); for Minestom, under
+[Minestom](docs/install.md#minestom).
 
 No blocks are built around it: placed this way, the six screens of `glaciers` hang in the air (`demo.py`
 builds its black box).
 
 ## Writing your own
 
-Copy a demo's folder and change its `machine.luau`. How to write one is in Apoma's `docs/scripting.md`: every function
+Copy a demo's folder and change its `machine.luau`. How to write one is in [the scripting guide](docs/scripting.md): every function
 with an example, and whole machines to start from.
 
 The demos run as root in Docker, with Chromium's sandbox off: they are a showcase, quick to
